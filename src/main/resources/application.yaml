@@ -26,9 +26,15 @@ server:
   port: 8080
   servlet:
     session:
-      # long timeout so "stay logged in" is meaningful (the persisted session
-      # otherwise still expires after 30 min of inactivity)
-      timeout: 30d
+      # Idle timeout of the persisted session (Spring Session JDBC falls back to this
+      # when spring.session.timeout is unset); the default would be 30 min.
+      timeout: 60d
+      cookie:
+        # Without a max-age the SESSION cookie dies with the browser. Spring Session
+        # writes it only when the session id changes (sign-in), so it is an absolute
+        # lifetime: kept well above the idle timeout, the server alone decides when an
+        # unused login expires. 400 days is the most Chrome accepts.
+        max-age: 400d
 
 # Metrics and traces go out via OTLP only in production (edge-caddy's edge-lgtm).
 # Locally there is no collector: export stays off.
