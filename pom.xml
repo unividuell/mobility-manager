@@ -34,7 +34,7 @@
 		<mockk.version>1.13.13</mockk.version>
 		<kotest.version>5.9.1</kotest.version>
 		<!-- Ours, from maven-repo/: not on Maven Central (see README, "Auth lib"). -->
-		<unividuell-auth.version>0.3.0</unividuell-auth.version>
+		<unividuell-auth.version>0.4.0</unividuell-auth.version>
 	</properties>
 	<repositories>
 		<repository>
